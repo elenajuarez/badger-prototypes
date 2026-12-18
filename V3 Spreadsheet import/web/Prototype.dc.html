@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>V3 spreadsheet import: prototype</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="173c9855-c4ab-45b2-8c76-971784dd2120" data-page="Prototype.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Noto Sans',sans-serif;color:#1F2A37}</style>
+</helmet>
+<div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background: #F5F5F5">
+  <sc-if value="{{showDataManagement}}" hint-placeholder-val="{{ true }}"><dc-import name="DataManagement" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showMain}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showTabs}}" hint-placeholder-val="{{ false }}"><dc-import name="Tabs" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showMapping}}" hint-placeholder-val="{{ false }}"><dc-import name="Mapping" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showMatchRules}}" hint-placeholder-val="{{ false }}"><dc-import name="MatchRules" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showReview}}" hint-placeholder-val="{{ false }}"><dc-import name="Review" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+  <sc-if value="{{showResults}}" hint-placeholder-val="{{ false }}"><dc-import name="Results" go="{{go}}" hint-size="1600px,900px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { screen: 'DataManagement' }; }
+  renderVals() {
+    const s = this.state.screen;
+    return { go: (n) => this.setState({ screen: n }), showDataManagement: s === 'DataManagement', showMain: s === 'Main', showTabs: s === 'Tabs', showMapping: s === 'Mapping', showMatchRules: s === 'MatchRules', showReview: s === 'Review', showResults: s === 'Results' };
+  }
+}
+</script>
+</body>
+</html>

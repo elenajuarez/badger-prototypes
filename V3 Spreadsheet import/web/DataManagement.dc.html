@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRUPE: company settings</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="173c9855-c4ab-45b2-8c76-971784dd2120" data-page="DataManagement.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans',sans-serif;color:#1F2A37;font-size:15px;line-height:1.5}
+a{color:#274060;text-decoration-color:rgba(39,64,96,.4)}
+h2{font-weight:600}
+.rail{width:72px;flex:none;background:#274060;color:#fff;display:flex;flex-direction:column;padding:8px 8px 8px;box-sizing:border-box;gap:4px}
+.ri{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border-radius:4px;font-size:10px;line-height:1.2;text-align:center}
+.ri.on{background:#526680}
+.ch{display:flex;align-items:center;gap:16px;padding:8px 24px;background:#274060;color:#fff;flex:none}
+.ch h2{margin:0;font-size:16px;line-height:1.75;font-weight:400}
+.vd{width:1px;align-self:stretch;background:currentColor;opacity:.5}
+.snav{width:288px;flex:none;padding:16px 0 16px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;background:#F5F5F5;overflow:hidden}
+.ns{background:#fff;border-radius:4px;padding:8px 0;flex:none}
+.nsh{display:flex;align-items:center;gap:8px;padding:4px 16px;color:#3B4756;font-size:12px;line-height:2.66;letter-spacing:.08333em;text-transform:uppercase}
+.nsh span{flex:1}
+.nl{display:block;padding:4px 16px;margin:0;font-size:15px;line-height:1.5;color:#1F2A37;text-decoration:none;min-height:30px;box-sizing:border-box;padding-top:7px;padding-bottom:7px}
+a.nl:hover{background:rgba(39,64,96,.2)}
+.nl.on{background:rgba(39,64,96,.08)}
+.pl{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0 16px 16px;background:#F5F5F5;box-sizing:border-box}
+.ph{display:flex;align-items:center;gap:8px;padding:20px 0}
+.ph h1{margin:0;font-size:24px;font-weight:400;line-height:1.334}
+.ph .acts-r{margin-left:auto;display:flex;gap:8px}
+.panel{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border-radius:4px;overflow:hidden}
+.hr{height:1px;background:rgba(0,0,0,.12);flex:none;border:0;margin:0}
+.stepper{display:flex;align-items:center;padding:24px;flex:none}
+.stp{display:flex;align-items:center;gap:8px;text-decoration:none;color:#3B4756;font-size:13px;line-height:1.43;flex:none}
+.stp .si{width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.38);color:#fff;font-size:12px}
+.stp.on,.stp.done{color:#1F2A37;font-weight:500}
+.stp.on .si{background:#274060}
+.stp.done .si{background:none;color:#274060}
+.sline{flex:1;height:1px;background:#bdbdbd;margin:0 8px;min-width:16px}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;flex:none}
+.pf .r{display:flex;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:64px;padding:5px 15px;border-radius:4px;font:500 14px/1.75 'Noto Sans',sans-serif;border:1px solid rgba(39,64,96,.5);background:transparent;color:#274060;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap;flex:none}
+.btn:hover{background:rgba(39,64,96,.04);border-color:#274060}
+.btn-primary{background:#274060;border-color:#274060;color:#fff;box-shadow:0px 3px 1px -2px rgba(0,0,0,.2),0px 2px 2px 0px rgba(0,0,0,.14),0px 1px 5px 0px rgba(0,0,0,.12)}
+.btn-primary:hover{background:#1f334d;color:#fff}
+.btn-text{border-color:transparent;padding:6px 8px}
+.btn-err{color:#d32f2f;border-color:rgba(211,47,47,.5)}
+.sk{padding:3px 9px;font-size:13px;line-height:1.75}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:rgba(0,0,0,.54);text-decoration:none;flex:none}
+.ib:hover{background:rgba(0,0,0,.04)}
+.ib.err{color:#d32f2f}
+.t{border-collapse:separate;border-spacing:0;width:100%;border:1px solid rgba(0,0,0,.12);border-radius:4px;background:#fff;overflow:clip}
+.t th{font-size:13px;font-weight:500;line-height:1.5;color:#1F2A37;text-align:left;padding:6px 16px;background:#fff;border-bottom:1px solid #e0e0e0;vertical-align:bottom}
+.t td{font-size:13px;line-height:1.43;padding:6px 16px;border-bottom:1px solid #e0e0e0;vertical-align:middle}
+.t tbody th{vertical-align:middle}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.selw{position:relative;display:block}
+.selw svg{position:absolute;right:7px;top:50%;margin-top:-12px;pointer-events:none;color:rgba(0,0,0,.54)}
+select,input[type=text]{-webkit-appearance:none;appearance:none;font:15px 'Noto Sans',sans-serif;height:40px;border:1px solid rgba(0,0,0,.23);border-radius:4px;padding:0 32px 0 14px;background:#fff;color:#1F2A37;width:100%;box-sizing:border-box}
+input[type=text]{padding:0 14px}
+select:hover,input[type=text]:hover{border-color:#1F2A37}
+.tf{position:relative}
+.tf>.lbl{position:absolute;left:9px;top:-9px;padding:0 5px;background:#fff;font-size:12px;line-height:1.4;color:#3B4756;z-index:1;margin:0;font-weight:400}
+.lbl{display:block;font-size:13px;color:#3B4756;margin-bottom:8px;font-weight:400}
+.hint,.ht{font-size:12px;line-height:1.66;color:#3B4756;margin:3px 14px 0}
+.mchip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:16px;font-size:13px;font-weight:400;line-height:1;white-space:nowrap;box-sizing:border-box;border:1px solid rgba(39,64,96,.7);color:#274060;background:transparent}
+.mchip.def{border-color:transparent;background:rgba(0,0,0,.08);color:#1F2A37}
+.mchip.ok{border-color:#2e7d32;color:#1e4620}
+.mchip.err{border-color:#d32f2f;color:#d32f2f}
+.mchip.warn{border-color:#ed6c02;color:#663c00}
+.mchip.out{border-color:#bdbdbd;color:#1F2A37}
+.alert{display:flex;gap:12px;padding:6px 16px;border-radius:4px;font-size:13px;line-height:1.43}
+.alert>svg{margin-top:7px}
+.alert>div{padding:8px 0}
+.alert.info{background:#e5f6fd;color:#014361}
+.alert.warn{background:#fff4e5;color:#663c00}
+.ok{color:#1e4620;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.warn{color:#663c00;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.off{color:#3B4756;font-size:13px}
+.ih{font-size:13px;color:#3B4756;margin-top:2px}
+.acts{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.acts a{font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none;padding:4px 5px;border-radius:4px}
+.acts a:hover{background:rgba(39,64,96,.04)}
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;background:none;color:rgba(0,0,0,.54);cursor:help;border-radius:50%}
+.tip .tt{display:none;position:absolute;top:30px;left:-10px;width:240px;padding:4px 8px;background:rgba(97,97,97,.92);color:#fff;border-radius:4px;font:500 11px/1.4 'Noto Sans',sans-serif;text-align:left;white-space:normal;z-index:2;text-transform:none;letter-spacing:0}
+.tip:hover .tt,.tip:focus .tt{display:block}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:#3B4756;margin-top:2px;font-weight:400}
+</style>
+</helmet>
+<div style="width: 1600px; height: 900px; display: flex; position: relative; background: #F5F5F5; overflow: hidden"><nav class="rail" aria-label="Main menu"><div style="height: 48px; display: flex; align-items: center; justify-content: center"><div style="width: 32px; height: 32px; border-radius: 16px; background: #fff"></div></div><div class="ri on"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M12 7V3H2v18h20V7zM6 19H4v-2h2zm0-4H4v-2h2zm0-4H4V9h2zm0-4H4V5h2zm4 12H8v-2h2zm0-4H8v-2h2zm0-4H8V9h2zm0-4H8V5h2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8zm-2-8h-2v2h2zm0 4h-2v2h2z"></path></svg><span>Companies</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"></path></svg><span>Self-Service</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"></path></svg><span>Users</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"></path></svg><span>API Docs</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M4 9h4v11H4zm12 4h4v7h-4zm-6-9h4v16h-4z"></path></svg><span>Events Stream</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path></svg><span>Global Feature Management</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"></path></svg><span>AI Prompts</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M14 17H4v2h10zm6-8H4v2h16zM4 15h16v-2H4zM4 5v2h16V5z"></path></svg><span>Audit Log</span></div><div style="margin-top: auto"><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M17 7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h10c2.76 0 5-2.24 5-5s-2.24-5-5-5M7 15c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3"></path></svg><span>New theme</span></div><div class="ri"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m17 7-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4z"></path></svg><span>Logout</span></div></div></nav><div style="flex: 1; display: flex; flex-direction: column; min-width: 0"><div class="ch"><h2>Your company</h2><span class="vd"></span><span>ID <b>200000</b></span></div><div style="flex: 1; display: flex; min-height: 0"><nav class="snav" aria-label="Company"><div class="ns"><div class="nsh"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"></path></svg><span>Team</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"></path></svg></div><div class="nl">Users</div><div class="nl">Data Management</div><div class="nl">Hierarchies</div><div class="nl">Roles &amp; Permissions</div></div><div class="ns"><div class="nsh"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M10 10.02h5V21h-5zM17 21h3c1.1 0 2-.9 2-2v-9h-5zm3-18H5c-1.1 0-2 .9-2 2v3h19V5c0-1.1-.9-2-2-2M3 19c0 1.1.9 2 2 2h3V10H3z"></path></svg><span>Import Spreadsheet</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"></path></svg></div><a class="nl" href="Results.dc.html" onClick="{{navLink}}">Import History</a><a class="nl" href="Main.dc.html" onClick="{{navLink}}">New Import</a></div><div class="ns"><div class="nsh"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M16.01 7 16 3h-2v4h-4V3H8v4h-.01C7 6.99 6 7.99 6 8.99v5.49L9.5 18v3h5v-3l3.5-3.51v-5.5c0-1-1-2-1.99-1.99"></path></svg><span>CRM Integration</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"></path></svg></div><div class="nl">Integration &amp; CRM Connection</div><div class="nl">Field &amp; Object Settings</div><div class="nl">Sync Data</div><div class="nl">Import Report</div><div class="nl">Delete Data</div><div class="nl">Verified Activities</div><div class="nl">CRUDinator</div></div><div class="ns"><div class="nsh"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"></path></svg><span>Governance</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="flex: none"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"></path></svg></div><div class="nl">Feature Management</div><div class="nl">SSO Settings</div><div class="nl">API Keys</div><div class="nl">Webhooks</div><div class="nl">Audit Log</div></div></nav><div class="pl"></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"go":{"editor":null},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return { navLink: (e) => { const h = e && e.currentTarget ? e.currentTarget.getAttribute('href') : ''; if (this.props.go && h && /\.dc\.html$/.test(h)) { e.preventDefault(); this.props.go(h.replace(/\.dc\.html$/, '')); } }, }; }
+}
+</script>
+</body>
+</html>
