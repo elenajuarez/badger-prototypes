@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Summary on iOS: Try again prototype</title>
+<style>
+body{margin:0;background:#ECECEC;color:#050F2A;font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,Inter,'Helvetica Neue',sans-serif}
+button{font-family:inherit}
+[hidden]{display:none!important}
+main{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:24px 12px}
+#fit{flex:none}
+#device{position:relative;box-sizing:border-box;width:417px;height:876px;padding:12px;background:#000000;border-radius:67px;box-shadow:0 0 0 2px #585858,0 16px 40px rgba(5,15,42,.22);transform-origin:0 0}
+#phone{position:relative;width:393px;height:852px;border-radius:55px;overflow:hidden;outline:none}
+.island{position:absolute;z-index:2;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000000;pointer-events:none}
+.home{position:absolute;z-index:2;bottom:8px;left:50%;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#050F2A;pointer-events:none}
+.status{flex:none;box-sizing:border-box;height:60px;margin-bottom:-1px;padding:6px 32px 1px 52px;display:flex;align-items:center;justify-content:space-between;background:#050F2A;color:#FFFFFF;font-size:17px;font-weight:600}
+.sys{display:flex;align-items:center;gap:6px}
+#phone [data-act]{cursor:pointer}
+#side{width:300px}
+#side h2{margin:0 0 12px;font-size:14px;font-weight:600}
+#go{display:flex;flex-direction:column;gap:8px}
+#go button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:1px solid #C6D1DD;border-radius:10px;background:#FFFFFF;color:#050F2A;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+#go button:hover{border-color:#4A90E2}
+#go button[aria-pressed=true]{border-color:#2F5B8F;background:#2F5B8F;color:#FFFFFF}
+#go .n{font-weight:700;min-width:10px}
+button:focus-visible{outline:2px solid #4A90E2;outline-offset:2px}
+.spin{animation:spin 1s steps(8) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+<div id="fit"><div id="device"><div id="phone" tabindex="-1">
+<div class="screen" data-state="0"><div data-inspect='{"type": "Screen background", "variable": "Color.backgroundLighter", "token": "RecordDetailsView", "fill": "#F5F5F5", "text": "None", "font": "None", "style": "390 pt wide frame", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 393px; height: 852px; box-sizing: border-box; overflow: hidden; background: #F5F5F5; color: #050F2A; font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', sans-serif; display: flex; flex-direction: column"><div class="status" data-inspect='{"type": "Status bar", "variable": "Color.badgerSecondary", "token": "iOS system status bar", "fill": "#050F2A", "text": "#FFFFFF", "font": "SF Pro \u00b7 600 \u00b7 17 pt", "style": "Drawn by iOS", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><span>9:41</span><span class="sys"><svg aria-hidden="true" fill="currentColor" height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.500" rx="1" width="3" x="5" y="5.500"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 17 12" width="17"><path d="M1.500 4.200a10 10 0 0 1 14 0M4.200 7.100a6 6 0 0 1 8.600 0"></path><circle cx="8.500" cy="10.200" fill="currentColor" r="1.300" stroke="none"></circle></svg><svg aria-hidden="true" fill="none" height="13" viewbox="0 0 27 13" width="27"><rect height="12" opacity=".5" rx="3.500" stroke="currentColor" width="23" x=".5" y=".5"></rect><rect fill="currentColor" height="9" rx="2.200" width="20" x="2" y="2"></rect><path d="M25 4.500v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" fill="currentColor" opacity=".5"></path></svg></span></div>
+<div data-inspect='{"type": "Navigation bar", "variable": "Color.badgerSecondary", "token": "UINavigationBar", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; flex: none; background: #050F2A; color: #FFFFFF; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center">
+<button aria-label="Back" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.onBadgerSecondary", "token": "chevron.backward (system back button)", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 12 21" width="12"><path d="M10 2 2 10.5 10 19"></path></svg></button>
+<div data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 600 · 17 pt", "style": "Semibold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 17px; font-weight: 600; text-align: center">Object Type</div>
+<button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; padding: 0 16px; border: 0; background: none; color: #FFFFFF; font-size: 17px; text-align: right"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 400 · 17 pt", "style": "Regular", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Edit</span></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 10 30 9 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 10px 30px 9px; flex: none">
+<div data-inspect='{"type": "Segmented control", "variable": "Color.surface", "token": "BadgerSegmentedControl", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "padding 2 pt", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="height: 32px; background: #FFFFFF; border-radius: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; box-sizing: border-box">
+<button aria-pressed="true" data-inspect='{"type": "Selected segment", "variable": "Color.badgerSecondary", "token": "BadgerSegmentedControl", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="border: 0; border-radius: 7px; background: #050F2A; color: #FFFFFF; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Details</span></button>
+<button aria-pressed="false" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; background: none; color: #050F2A; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Related</span></button>
+</div>
+</div>
+<div data-inspect='{"type": "Summary card", "variable": "Color.badgerPrimary at 10% opacity, over Color.surface", "token": "RecordSummaryView", "fill": "#EDF4FC", "text": "None", "font": "None", "style": "Border 1 pt Color.badgerPrimary · padding 16 pt · spacing 12 pt", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 8px; padding: 16px; background: #EDF4FC; box-shadow: 0 0 0 1px #4A90E2; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div data-act="toggle" data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; gap: 8px; color: #2F5B8F; height: 25px">
+<svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol sparkles", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="20" viewbox="0 0 20 20" width="20"><path d="M8 4c.7 4 2 5.300 6 6-4 .7-5.300 2-6 6-.7-4-2-5.300-6-6 4-.7 5.300-2 6-6ZM15.500 1c.35 2 1 2.650 3 3-2 .35-2.650 1-3 3-.35-2-1-2.650-3-3 2-.35 2.650-1 3-3ZM15.500 13c.3 1.600.9 2.200 2.500 2.500-1.600.3-2.200.9-2.500 2.500-.3-1.600-.9-2.200-2.500-2.500 1.600-.3 2.200-.9 2.500-2.500Z"></path></svg>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerPrimaryVariant", "token": "Font.mediumBold", "fill": "None", "text": "#2F5B8F", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; font-weight: 700; flex: 1">Summary</div>
+<button data-inspect='{"type": "Beta badge", "variable": "Color.badgerPrimaryVariant", "token": "BetaLabel", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "padding 4 10 pt", "size": "Live", "opacity": "100%", "radius": "Capsule"}' style="border: 0; border-radius: 999px; background: #2F5B8F; color: #FFFFFF; font-size: 14px; line-height: 17px; padding: 4px 10px"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Beta</span></button>
+<button aria-expanded="false" aria-label="Expand summary" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; margin: -10px -13px -10px -14px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol chevron.down", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" viewbox="0 0 16 10" width="16"><path d="m1.500 1.500 6.500 6.500 6.500-6.500"></path></svg></button>
+</div>
+</div>
+<div data-inspect='{"type": "Record fields card", "variable": "Color.surface", "token": "RecordDetailsView", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 12px; background: #FFFFFF; border-radius: 10px; flex: none">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.xLargeBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 20 pt", "style": "Bold · line height 24 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 20px; line-height: 24px; font-weight: 700">Title</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Value</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 17px"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="color: #585858">Main Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; display: flex; align-items: center; gap: 8px"><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Show Street view</span><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "SF Symbol chevron.down", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 16 10" width="16"><path d="m1.500 1.500 6.500 6.500 6.500-6.500"></path></svg></button></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 6px 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "Image asset scheduleNavigateIcon", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="14" viewbox="0 0 14 14" width="14"><path d="M13 1 1 6.300l5 1.700 1.700 5L13 1Z"></path></svg><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumBold", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>NAVIGATE</span></button></div>
+</div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.largeMedium", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500; color: #4A90E2">Value</div></div>
+</div>
+</div></div>
+<div class="screen" data-state="1" hidden><div data-inspect='{"type": "Screen background", "variable": "Color.backgroundLighter", "token": "RecordDetailsView", "fill": "#F5F5F5", "text": "None", "font": "None", "style": "390 pt wide frame", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 393px; height: 852px; box-sizing: border-box; overflow: hidden; background: #F5F5F5; color: #050F2A; font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', sans-serif; display: flex; flex-direction: column"><div class="status" data-inspect='{"type": "Status bar", "variable": "Color.badgerSecondary", "token": "iOS system status bar", "fill": "#050F2A", "text": "#FFFFFF", "font": "SF Pro \u00b7 600 \u00b7 17 pt", "style": "Drawn by iOS", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><span>9:41</span><span class="sys"><svg aria-hidden="true" fill="currentColor" height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.500" rx="1" width="3" x="5" y="5.500"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 17 12" width="17"><path d="M1.500 4.200a10 10 0 0 1 14 0M4.200 7.100a6 6 0 0 1 8.600 0"></path><circle cx="8.500" cy="10.200" fill="currentColor" r="1.300" stroke="none"></circle></svg><svg aria-hidden="true" fill="none" height="13" viewbox="0 0 27 13" width="27"><rect height="12" opacity=".5" rx="3.500" stroke="currentColor" width="23" x=".5" y=".5"></rect><rect fill="currentColor" height="9" rx="2.200" width="20" x="2" y="2"></rect><path d="M25 4.500v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" fill="currentColor" opacity=".5"></path></svg></span></div>
+<div data-inspect='{"type": "Navigation bar", "variable": "Color.badgerSecondary", "token": "UINavigationBar", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; flex: none; background: #050F2A; color: #FFFFFF; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center">
+<button aria-label="Back" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.onBadgerSecondary", "token": "chevron.backward (system back button)", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 12 21" width="12"><path d="M10 2 2 10.5 10 19"></path></svg></button>
+<div data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 600 · 17 pt", "style": "Semibold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 17px; font-weight: 600; text-align: center">Object Type</div>
+<button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; padding: 0 16px; border: 0; background: none; color: #FFFFFF; font-size: 17px; text-align: right"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 400 · 17 pt", "style": "Regular", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Edit</span></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 10 30 9 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 10px 30px 9px; flex: none">
+<div data-inspect='{"type": "Segmented control", "variable": "Color.surface", "token": "BadgerSegmentedControl", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "padding 2 pt", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="height: 32px; background: #FFFFFF; border-radius: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; box-sizing: border-box">
+<button aria-pressed="true" data-inspect='{"type": "Selected segment", "variable": "Color.badgerSecondary", "token": "BadgerSegmentedControl", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="border: 0; border-radius: 7px; background: #050F2A; color: #FFFFFF; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Details</span></button>
+<button aria-pressed="false" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; background: none; color: #050F2A; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Related</span></button>
+</div>
+</div>
+<div data-inspect='{"type": "Summary card", "variable": "Color.badgerPrimary at 10% opacity, over Color.surface", "token": "RecordSummaryView", "fill": "#EDF4FC", "text": "None", "font": "None", "style": "Border 1 pt Color.badgerPrimary · padding 16 pt · spacing 12 pt", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 8px; padding: 16px; background: #EDF4FC; box-shadow: 0 0 0 1px #4A90E2; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div data-act="toggle" data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; gap: 8px; color: #2F5B8F; height: 25px">
+<svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol sparkles", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="20" viewbox="0 0 20 20" width="20"><path d="M8 4c.7 4 2 5.300 6 6-4 .7-5.300 2-6 6-.7-4-2-5.300-6-6 4-.7 5.300-2 6-6ZM15.500 1c.35 2 1 2.650 3 3-2 .35-2.650 1-3 3-.35-2-1-2.650-3-3 2-.35 2.650-1 3-3ZM15.500 13c.3 1.600.9 2.200 2.500 2.500-1.600.3-2.200.9-2.500 2.500-.3-1.600-.9-2.200-2.500-2.500 1.600-.3 2.200-.9 2.500-2.500Z"></path></svg>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerPrimaryVariant", "token": "Font.mediumBold", "fill": "None", "text": "#2F5B8F", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; font-weight: 700; flex: 1">Summary</div>
+<button data-inspect='{"type": "Beta badge", "variable": "Color.badgerPrimaryVariant", "token": "BetaLabel", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "padding 4 10 pt", "size": "Live", "opacity": "100%", "radius": "Capsule"}' style="border: 0; border-radius: 999px; background: #2F5B8F; color: #FFFFFF; font-size: 14px; line-height: 17px; padding: 4px 10px"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Beta</span></button>
+<button aria-expanded="true" aria-label="Collapse summary" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; margin: -10px -13px -10px -14px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol chevron.up", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" viewbox="0 0 16 10" width="16"><path d="m1.500 8 6.500-6.500 6.500 6.500"></path></svg></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 8 0 pt · spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' role="status" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0; color: #050F2A">
+<svg aria-hidden="true" class="spin" data-inspect='{"type": "ProgressView", "variable": "Color.badgerPrimaryVariant", "token": "Native SwiftUI ProgressView", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Tint, system animation", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="24" stroke="#2F5B8F" stroke-linecap="round" stroke-width="1.900" viewbox="0 0 20 20" width="24"><path d="M10 2.500v4" opacity="1" transform="rotate(0 10 10)"></path><path d="M10 2.500v4" opacity="0.3" transform="rotate(45 10 10)"></path><path d="M10 2.500v4" opacity="0.35" transform="rotate(90 10 10)"></path><path d="M10 2.500v4" opacity="0.4" transform="rotate(135 10 10)"></path><path d="M10 2.500v4" opacity="0.5" transform="rotate(180 10 10)"></path><path d="M10 2.500v4" opacity="0.6" transform="rotate(225 10 10)"></path><path d="M10 2.500v4" opacity="0.75" transform="rotate(270 10 10)"></path><path d="M10 2.500v4" opacity="0.88" transform="rotate(315 10 10)"></path></svg>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px">Generating summary…</div>
+</div>
+</div>
+<div data-inspect='{"type": "Record fields card", "variable": "Color.surface", "token": "RecordDetailsView", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 12px; background: #FFFFFF; border-radius: 10px; flex: none">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.xLargeBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 20 pt", "style": "Bold · line height 24 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 20px; line-height: 24px; font-weight: 700">Title</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Value</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 17px"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="color: #585858">Main Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; display: flex; align-items: center; gap: 8px"><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Show Street view</span><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "SF Symbol chevron.down", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 16 10" width="16"><path d="m1.500 1.500 6.500 6.500 6.500-6.500"></path></svg></button></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 6px 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "Image asset scheduleNavigateIcon", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="14" viewbox="0 0 14 14" width="14"><path d="M13 1 1 6.300l5 1.700 1.700 5L13 1Z"></path></svg><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumBold", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>NAVIGATE</span></button></div>
+</div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.largeMedium", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500; color: #4A90E2">Value</div></div>
+</div>
+</div></div>
+<div class="screen" data-state="2" hidden><div data-inspect='{"type": "Screen background", "variable": "Color.backgroundLighter", "token": "RecordDetailsView", "fill": "#F5F5F5", "text": "None", "font": "None", "style": "390 pt wide frame", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 393px; height: 852px; box-sizing: border-box; overflow: hidden; background: #F5F5F5; color: #050F2A; font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', sans-serif; display: flex; flex-direction: column"><div class="status" data-inspect='{"type": "Status bar", "variable": "Color.badgerSecondary", "token": "iOS system status bar", "fill": "#050F2A", "text": "#FFFFFF", "font": "SF Pro \u00b7 600 \u00b7 17 pt", "style": "Drawn by iOS", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><span>9:41</span><span class="sys"><svg aria-hidden="true" fill="currentColor" height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.500" rx="1" width="3" x="5" y="5.500"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 17 12" width="17"><path d="M1.500 4.200a10 10 0 0 1 14 0M4.200 7.100a6 6 0 0 1 8.600 0"></path><circle cx="8.500" cy="10.200" fill="currentColor" r="1.300" stroke="none"></circle></svg><svg aria-hidden="true" fill="none" height="13" viewbox="0 0 27 13" width="27"><rect height="12" opacity=".5" rx="3.500" stroke="currentColor" width="23" x=".5" y=".5"></rect><rect fill="currentColor" height="9" rx="2.200" width="20" x="2" y="2"></rect><path d="M25 4.500v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" fill="currentColor" opacity=".5"></path></svg></span></div>
+<div data-inspect='{"type": "Navigation bar", "variable": "Color.badgerSecondary", "token": "UINavigationBar", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; flex: none; background: #050F2A; color: #FFFFFF; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center">
+<button aria-label="Back" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.onBadgerSecondary", "token": "chevron.backward (system back button)", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 12 21" width="12"><path d="M10 2 2 10.5 10 19"></path></svg></button>
+<div data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 600 · 17 pt", "style": "Semibold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 17px; font-weight: 600; text-align: center">Object Type</div>
+<button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; padding: 0 16px; border: 0; background: none; color: #FFFFFF; font-size: 17px; text-align: right"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 400 · 17 pt", "style": "Regular", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Edit</span></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 10 30 9 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 10px 30px 9px; flex: none">
+<div data-inspect='{"type": "Segmented control", "variable": "Color.surface", "token": "BadgerSegmentedControl", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "padding 2 pt", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="height: 32px; background: #FFFFFF; border-radius: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; box-sizing: border-box">
+<button aria-pressed="true" data-inspect='{"type": "Selected segment", "variable": "Color.badgerSecondary", "token": "BadgerSegmentedControl", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="border: 0; border-radius: 7px; background: #050F2A; color: #FFFFFF; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Details</span></button>
+<button aria-pressed="false" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; background: none; color: #050F2A; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Related</span></button>
+</div>
+</div>
+<div data-inspect='{"type": "Summary card", "variable": "Color.badgerPrimary at 10% opacity, over Color.surface", "token": "RecordSummaryView", "fill": "#EDF4FC", "text": "None", "font": "None", "style": "Border 1 pt Color.badgerPrimary · padding 16 pt · spacing 12 pt", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 8px; padding: 16px; background: #EDF4FC; box-shadow: 0 0 0 1px #4A90E2; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div data-act="toggle" data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; gap: 8px; color: #2F5B8F; height: 25px">
+<svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol sparkles", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="20" viewbox="0 0 20 20" width="20"><path d="M8 4c.7 4 2 5.300 6 6-4 .7-5.300 2-6 6-.7-4-2-5.300-6-6 4-.7 5.300-2 6-6ZM15.500 1c.35 2 1 2.650 3 3-2 .35-2.650 1-3 3-.35-2-1-2.650-3-3 2-.35 2.650-1 3-3ZM15.500 13c.3 1.600.9 2.200 2.500 2.500-1.600.3-2.200.9-2.500 2.500-.3-1.600-.9-2.200-2.500-2.500 1.600-.3 2.200-.9 2.500-2.500Z"></path></svg>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerPrimaryVariant", "token": "Font.mediumBold", "fill": "None", "text": "#2F5B8F", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; font-weight: 700; flex: 1">Summary</div>
+<button data-inspect='{"type": "Beta badge", "variable": "Color.badgerPrimaryVariant", "token": "BetaLabel", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "padding 4 10 pt", "size": "Live", "opacity": "100%", "radius": "Capsule"}' style="border: 0; border-radius: 999px; background: #2F5B8F; color: #FFFFFF; font-size: 14px; line-height: 17px; padding: 4px 10px"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Beta</span></button>
+<button aria-expanded="true" aria-label="Collapse summary" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; margin: -10px -13px -10px -14px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol chevron.up", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" viewbox="0 0 16 10" width="16"><path d="m1.500 8 6.500-6.500 6.500 6.500"></path></svg></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: flex-start; gap: 8px">
+<svg aria-hidden="true" data-inspect='{"type": "Error icon", "variable": "Color.error, mark in Color.onError", "token": "SF Symbol exclamationmark.circle.fill", "fill": "#DE3D17", "text": "#FFFFFF", "font": "None", "style": "Palette rendering", "size": "Live", "opacity": "100%", "radius": "Circle"}' height="20" style="flex: none" viewbox="0 0 20 20" width="20"><circle cx="10" cy="10" fill="#DE3D17" r="9"></circle><path d="M10 5.200v5.600" stroke="#FFFFFF" stroke-linecap="round" stroke-width="2"></path><circle cx="10" cy="14.200" fill="#FFFFFF" r="1.200"></circle></svg>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 4 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<div data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 20 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 20px; font-weight: 700">Couldn’t generate summary</div>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 18 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 18px">Something went wrong on our side. The record details below aren’t affected.</div>
+<button data-act="retry" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="margin: 3px 0 -5px; height: 44px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center"><span data-inspect='{"type": "Try again button", "variable": "Color.surface", "token": "SwiftUI Button, .borderedProminent", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "Border 1 pt Color.badgerPrimary · padding 0 12 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "8 pt"}' style="height: 34px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #4A90E2; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol arrow.clockwise", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.800" viewbox="0 0 16 16" width="16"><path d="M13.600 8.400a5.600 5.600 0 1 1-1.700-4.200L13.500 5.700"></path><path d="M13.700 2.200v3.700H10"></path></svg><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimaryVariant", "token": "Font.mediumBold", "fill": "None", "text": "#2F5B8F", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Try again</span></span></button>
+</div>
+</div>
+</div>
+<div data-inspect='{"type": "Record fields card", "variable": "Color.surface", "token": "RecordDetailsView", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 12px; background: #FFFFFF; border-radius: 10px; flex: none">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.xLargeBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 20 pt", "style": "Bold · line height 24 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 20px; line-height: 24px; font-weight: 700">Title</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Value</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 17px"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="color: #585858">Main Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; display: flex; align-items: center; gap: 8px"><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Show Street view</span><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "SF Symbol chevron.down", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 16 10" width="16"><path d="m1.500 1.500 6.500 6.500 6.500-6.500"></path></svg></button></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 6px 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "Image asset scheduleNavigateIcon", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="14" viewbox="0 0 14 14" width="14"><path d="M13 1 1 6.300l5 1.700 1.700 5L13 1Z"></path></svg><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumBold", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>NAVIGATE</span></button></div>
+</div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.largeMedium", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500; color: #4A90E2">Value</div></div>
+</div>
+</div></div>
+<div class="screen" data-state="3" hidden><div data-inspect='{"type": "Screen background", "variable": "Color.backgroundLighter", "token": "RecordDetailsView", "fill": "#F5F5F5", "text": "None", "font": "None", "style": "390 pt wide frame", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 393px; height: 852px; box-sizing: border-box; overflow: hidden; background: #F5F5F5; color: #050F2A; font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, Inter, 'Helvetica Neue', sans-serif; display: flex; flex-direction: column"><div class="status" data-inspect='{"type": "Status bar", "variable": "Color.badgerSecondary", "token": "iOS system status bar", "fill": "#050F2A", "text": "#FFFFFF", "font": "SF Pro \u00b7 600 \u00b7 17 pt", "style": "Drawn by iOS", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><span>9:41</span><span class="sys"><svg aria-hidden="true" fill="currentColor" height="12" viewbox="0 0 18 12" width="18"><rect height="4" rx="1" width="3" x="0" y="8"></rect><rect height="6.500" rx="1" width="3" x="5" y="5.500"></rect><rect height="9" rx="1" width="3" x="10" y="3"></rect><rect height="12" rx="1" width="3" x="15" y="0"></rect></svg><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 17 12" width="17"><path d="M1.500 4.200a10 10 0 0 1 14 0M4.200 7.100a6 6 0 0 1 8.600 0"></path><circle cx="8.500" cy="10.200" fill="currentColor" r="1.300" stroke="none"></circle></svg><svg aria-hidden="true" fill="none" height="13" viewbox="0 0 27 13" width="27"><rect height="12" opacity=".5" rx="3.500" stroke="currentColor" width="23" x=".5" y=".5"></rect><rect fill="currentColor" height="9" rx="2.200" width="20" x="2" y="2"></rect><path d="M25 4.500v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" fill="currentColor" opacity=".5"></path></svg></span></div>
+<div data-inspect='{"type": "Navigation bar", "variable": "Color.badgerSecondary", "token": "UINavigationBar", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; flex: none; background: #050F2A; color: #FFFFFF; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center">
+<button aria-label="Back" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.onBadgerSecondary", "token": "chevron.backward (system back button)", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 12 21" width="12"><path d="M10 2 2 10.5 10 19"></path></svg></button>
+<div data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 600 · 17 pt", "style": "Semibold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 17px; font-weight: 600; text-align: center">Object Type</div>
+<button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 44px; padding: 0 16px; border: 0; background: none; color: #FFFFFF; font-size: 17px; text-align: right"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "System navigation bar font", "fill": "None", "text": "#FFFFFF", "font": "SF Pro · 400 · 17 pt", "style": "Regular", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Edit</span></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 10 30 9 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 10px 30px 9px; flex: none">
+<div data-inspect='{"type": "Segmented control", "variable": "Color.surface", "token": "BadgerSegmentedControl", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "padding 2 pt", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="height: 32px; background: #FFFFFF; border-radius: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; box-sizing: border-box">
+<button aria-pressed="true" data-inspect='{"type": "Selected segment", "variable": "Color.badgerSecondary", "token": "BadgerSegmentedControl", "fill": "#050F2A", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "7 pt"}' style="border: 0; border-radius: 7px; background: #050F2A; color: #FFFFFF; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Details</span></button>
+<button aria-pressed="false" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; background: none; color: #050F2A; font-size: 14px; font-weight: 500"><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 14 pt", "style": "Medium", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Related</span></button>
+</div>
+</div>
+<div data-inspect='{"type": "Summary card", "variable": "Color.badgerPrimary at 10% opacity, over Color.surface", "token": "RecordSummaryView", "fill": "#EDF4FC", "text": "None", "font": "None", "style": "Border 1 pt Color.badgerPrimary · padding 16 pt · spacing 12 pt", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 8px; padding: 16px; background: #EDF4FC; box-shadow: 0 0 0 1px #4A90E2; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div data-act="toggle" data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 8 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; gap: 8px; color: #2F5B8F; height: 25px">
+<svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol sparkles", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="20" viewbox="0 0 20 20" width="20"><path d="M8 4c.7 4 2 5.300 6 6-4 .7-5.300 2-6 6-.7-4-2-5.300-6-6 4-.7 5.300-2 6-6ZM15.500 1c.35 2 1 2.650 3 3-2 .35-2.650 1-3 3-.35-2-1-2.650-3-3 2-.35 2.650-1 3-3ZM15.500 13c.3 1.600.9 2.200 2.500 2.500-1.600.3-2.200.9-2.500 2.500-.3-1.600-.9-2.200-2.500-2.500 1.600-.3 2.200-.9 2.500-2.500Z"></path></svg>
+<div data-inspect='{"type": "Text", "variable": "Color.badgerPrimaryVariant", "token": "Font.mediumBold", "fill": "None", "text": "#2F5B8F", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; font-weight: 700; flex: 1">Summary</div>
+<button data-inspect='{"type": "Beta badge", "variable": "Color.badgerPrimaryVariant", "token": "BetaLabel", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "padding 4 10 pt", "size": "Live", "opacity": "100%", "radius": "Capsule"}' style="border: 0; border-radius: 999px; background: #2F5B8F; color: #FFFFFF; font-size: 14px; line-height: 17px; padding: 4px 10px"><span data-inspect='{"type": "Text", "variable": "Color.onBadgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#FFFFFF", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Beta</span></button>
+<button aria-expanded="true" aria-label="Collapse summary" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; margin: -10px -13px -10px -14px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol chevron.up", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" viewbox="0 0 16 10" width="16"><path d="m1.500 8 6.500-6.500 6.500 6.500"></path></svg></button>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; display: flex; flex-direction: column; gap: 6px">
+<div data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Regional building supplies distributor with two active locations.</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><strong data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Deal</strong><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>: pricing proposal sent, waiting for a reply.</span></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><strong data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Last activity</strong><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>: on-site visit to review spring stock.</span></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}'><strong data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Next Steps</strong><span data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>:</span></div>
+<ul data-inspect='{"type": "Bulleted list", "variable": "Color.badgerSecondary", "token": "SelectableTextView", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Head indent 12 pt · paragraph spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="margin: 0; padding: 0 0 0 17px; display: flex; flex-direction: column; gap: 6px"><li data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Follow up on the pricing proposal</li><li data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Confirm order volume for both locations</li><li data-inspect='{"type": "Text", "variable": "Color.badgerSecondary", "token": "Font.mediumRegular", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Agree on a delivery date</li></ul>
+</div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; gap: 0; margin: -11px 0 -11px -13px; color: #2F5B8F">
+<button aria-label="Copy summary" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol doc.on.doc", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="22" stroke="currentColor" stroke-linejoin="round" stroke-width="1.700" viewbox="0 0 20 22" width="20"><path d="M6.500 5V3.500a2 2 0 0 1 2-2H13L18.500 7v8a2 2 0 0 1-2 2H14"></path><path d="M12.500 1.700V7h5.600"></path><rect height="15.500" rx="2" width="12" x="1.500" y="5"></rect></svg></button>
+<button aria-label="Read aloud" data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="width: 44px; height: 44px; margin-left: -8px; padding: 0; border: 0; background: none; color: #2F5B8F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimaryVariant", "token": "SF Symbol play.circle", "fill": "#2F5B8F", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="21" stroke="currentColor" stroke-width="1.700" viewbox="0 0 21 21" width="21"><circle cx="10.500" cy="10.500" r="9"></circle><path d="M8.300 6.800v7.400l6-3.700-6-3.700Z" fill="currentColor" stroke="none"></path></svg></button>
+</div>
+</div>
+<div data-inspect='{"type": "Record fields card", "variable": "Color.surface", "token": "RecordDetailsView", "fill": "#FFFFFF", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "10 pt"}' style="margin: 0 12px 12px; background: #FFFFFF; border-radius: 10px; flex: none">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.xLargeBold", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 700 · 20 pt", "style": "Bold · line height 24 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 20px; line-height: 24px; font-weight: 700">Title</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Value</div></div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px">
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; line-height: 17px"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="color: #585858">Main Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; display: flex; align-items: center; gap: 8px"><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumRegular", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>Show Street view</span><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "SF Symbol chevron.down", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 16 10" width="16"><path d="m1.500 1.500 6.500 6.500 6.500-6.500"></path></svg></button></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "None", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="display: flex; align-items: center; justify-content: space-between"><span data-inspect='{"type": "Text", "variable": "Color.onSurfaceXHigh", "token": "Font.largeMedium", "fill": "None", "text": "#050F2A", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500">Address</span><button data-inspect='{"type": "Button", "variable": "None", "token": "SwiftUI Button", "fill": "None", "text": "None", "font": "None", "style": "Tap area", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="border: 0; padding: 6px 0; background: none; color: #4A90E2; font-size: 14px; line-height: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" data-inspect='{"type": "Icon", "variable": "Color.badgerPrimary", "token": "Image asset scheduleNavigateIcon", "fill": "#4A90E2", "text": "None", "font": "None", "style": "Icon", "size": "Live", "opacity": "100%", "radius": "0 pt"}' fill="currentColor" height="14" viewbox="0 0 14 14" width="14"><path d="M13 1 1 6.300l5 1.700 1.700 5L13 1Z"></path></svg><span data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.mediumBold", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 700 · 14 pt", "style": "Bold · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}'>NAVIGATE</span></button></div>
+</div>
+<div data-inspect='{"type": "Divider", "variable": "Not found (system separator color)", "token": "Native SwiftUI Divider", "fill": "#C6D1DD", "text": "None", "font": "None", "style": "16 pt leading inset", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="height: 1px; margin-left: 16px; background: #C6D1DD"></div>
+<div data-inspect='{"type": "Layout group", "variable": "None", "token": "SwiftUI stack", "fill": "None", "text": "None", "font": "None", "style": "padding 9 16 pt · spacing 6 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="padding: 9px 16px; display: flex; flex-direction: column; gap: 6px"><div data-inspect='{"type": "Text", "variable": "Color.onSurfaceHigh", "token": "Font.mediumRegular", "fill": "None", "text": "#585858", "font": "SF Pro Display · 400 · 14 pt", "style": "Regular · line height 17 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 14px; line-height: 17px; color: #585858">Field title</div><div data-inspect='{"type": "Text", "variable": "Color.badgerPrimary", "token": "Font.largeMedium", "fill": "None", "text": "#4A90E2", "font": "SF Pro Display · 500 · 16 pt", "style": "Medium · line height 19 pt", "size": "Live", "opacity": "100%", "radius": "0 pt"}' style="font-size: 16px; line-height: 19px; font-weight: 500; color: #4A90E2">Value</div></div>
+</div>
+</div></div>
+<div class="island"></div><div class="home"></div></div></div></div>
+<div id="side">
+<h2>Go to state</h2>
+<div id="go">
+<button type="button" data-go="0" aria-pressed="true"><span class="n">1</span>Collapsed</button>
+<button type="button" data-go="1" aria-pressed="false"><span class="n">2</span>Generating</button>
+<button type="button" data-go="2" aria-pressed="false"><span class="n">3</span>Failed</button>
+<button type="button" data-go="3" aria-pressed="false"><span class="n">4</span>Success after Try again</button>
+</div>
+<div class="sr" role="status" id="live"></div>
+</div>
+</main>
+<!-- THE INSPECTOR -->
+<style>
+  #inspector-toggle {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1B2845;
+    border: none;
+    user-select: none;
+  }
+  #inspector-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9ca3af;
+    transition: background 0.2s;
+  }
+  #inspector-toggle.active #inspector-dot {
+    background: #22c55e;
+  }
+  #inspector-tooltip {
+    position: fixed;
+    z-index: 99998;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    background: #1B2845;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    min-width: 260px;
+    max-width: 340px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    font-size: 13px;
+    font-family: inherit;
+  }
+  #inspector-tooltip.visible { opacity: 1; }
+  #inspector-tooltip h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 10px;
+  }
+  .insp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 3px 0;
+  }
+  .insp-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .insp-value {
+    font-weight: 600;
+    color: #fff;
+    text-align: right;
+    word-break: break-word;
+  }
+  .insp-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.2);
+    vertical-align: middle;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+  .insp-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  body.inspect-mode * { cursor: crosshair !important; }
+  body.inspect-mode .insp-target {
+    outline: 2px solid #e6a817 !important;
+    outline-offset: 2px;
+  }
+  body.inspect-mode #inspector-toggle,
+  body.inspect-mode #inspector-toggle *,
+  body.inspect-mode #inspector-tooltip,
+  body.inspect-mode #inspector-tooltip * { outline: none !important; }
+</style>
+
+<button id="inspector-toggle" type="button" aria-labelledby="inspector-label inspector-state" onclick="toggleInspector()">
+  <span id="inspector-dot"></span>
+  <span id="inspector-label">Inspect</span>
+  <span id="inspector-state" style="color:#9ca3af;margin-left:2px">off</span>
+</button>
+<div id="inspector-tooltip"></div>
+
+<script>
+(function() {
+  let inspectOn = false;
+  window.isInspecting = () => inspectOn;
+  const toggle = document.getElementById('inspector-toggle');
+  const tooltip = document.getElementById('inspector-tooltip');
+  const stateLabel = document.getElementById('inspector-state');
+
+  window.toggleInspector = function() {
+    inspectOn = !inspectOn;
+    toggle.classList.toggle('active', inspectOn);
+    stateLabel.textContent = inspectOn ? 'on' : 'off';
+    stateLabel.style.color = inspectOn ? '#22c55e' : '#9ca3af';
+    document.body.classList.toggle('inspect-mode', inspectOn);
+    if (!inspectOn) hideTooltip();
+  };
+
+  function hideTooltip() {
+    tooltip.classList.remove('visible');
+    mark(null);
+  }
+
+  let marked = null;
+  function mark(el) {
+    if (marked === el) return;
+    if (marked) marked.classList.remove('insp-target');
+    if (el) el.classList.add('insp-target');
+    marked = el;
+  }
+
+  function isColorHex(val) {
+    return val && /^#[0-9a-fA-F]{3,8}$/.test(val.trim());
+  }
+
+  function buildTooltip(data) {
+    const fields = [
+      { label: 'Variable', key: 'variable' },
+      { label: 'Token',    key: 'token' },
+      { label: 'Fill',     key: 'fill',    color: true },
+      { label: 'Text',     key: 'text',    color: true },
+      { label: 'Font',     key: 'font' },
+      { label: 'Style',    key: 'style' },
+      { label: 'Size',     key: 'size' },
+      { label: 'Opacity',  key: 'opacity' },
+      { label: 'Radius',   key: 'radius' },
+    ];
+
+    const rows = fields
+      .filter(f => data[f.key] !== undefined)
+      .map(f => {
+        const val = data[f.key] || 'Not found';
+        const swatch = (f.color && isColorHex(val))
+          ? `<span class="insp-swatch" style="background:${val}"></span>`
+          : '';
+        return `<div class="insp-row">
+          <span class="insp-label">${f.label}</span>
+          <span class="insp-value insp-color-row">${swatch}${val}</span>
+        </div>`;
+      }).join('');
+
+    return `<h4>${data.type || 'Element'}</h4>${rows}`;
+  }
+
+  function positionTooltip(e) {
+    const pad = 16;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    let x = e.clientX + 16;
+    let y = e.clientY + 16;
+    if (x + tw > window.innerWidth - pad) x = e.clientX - tw - 8;
+    if (y + th > window.innerHeight - pad) y = Math.max(pad, e.clientY - th - 8);
+    tooltip.style.left = x + 'px';
+    tooltip.style.top  = y + 'px';
+  }
+
+  document.addEventListener('mousemove', function(e) {
+    if (!inspectOn) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || el === toggle || toggle.contains(el) || el === tooltip || !el.closest('[data-inspect]')) {
+      hideTooltip(); return;
+    }
+
+    // Walk up the DOM to find the nearest data-inspect ancestor
+    let target = el;
+    while (target && target !== document.body) {
+      if (target.dataset && target.dataset.inspect) break;
+      target = target.parentElement;
+    }
+
+    if (!target || !target.dataset || !target.dataset.inspect) {
+      // Fallback: generate metadata on the fly from computed styles
+      const cs = window.getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      const data = {
+        type: el.tagName.toLowerCase(),
+        variable: 'Not found',
+        token: 'Not found',
+        fill: rgbToHex(cs.backgroundColor) || 'Not found',
+        font: `${cs.fontFamily.split(',')[0].replace(/['"]/g,'')} · ${cs.fontWeight} · ${cs.fontSize}`,
+        size: `${Math.round(rect.width)} × ${Math.round(rect.height)} px`,
+        opacity: cs.opacity !== '1' ? cs.opacity : undefined,
+        radius: cs.borderRadius !== '0px' ? cs.borderRadius : undefined,
+      };
+      tooltip.innerHTML = buildTooltip(data);
+    } else {
+      let data;
+      try { data = JSON.parse(target.dataset.inspect); } catch(err) { return; }
+      const r = target.getBoundingClientRect();
+      data.size = `${Math.round(r.width / window.phoneScale)} × ${Math.round(r.height / window.phoneScale)} pt`;
+      mark(target);
+      tooltip.innerHTML = buildTooltip(data);
+    }
+
+    positionTooltip(e);
+    tooltip.classList.add('visible');
+  });
+
+  document.addEventListener('mouseleave', hideTooltip);
+
+  function rgbToHex(rgb) {
+    if (!rgb || rgb === 'rgba(0, 0, 0, 0)' || rgb === 'transparent') return null;
+    const m = rgb.match(/\d+/g);
+    if (!m || m.length < 3) return null;
+    return '#' + [m[0],m[1],m[2]].map(x => parseInt(x).toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+})();
+</script>
+<!-- END INSPECTOR -->
+
+<script>
+(function() {
+  const WAIT = 2000;
+  const names = ["Collapsed", "Generating", "Failed", "Success after Try again"];
+  const phone = document.getElementById('phone');
+  let state = 0, failedOnce = false, timer = null;
+
+  function fit() {
+    const s = Math.min(1, (innerWidth - 28) / 417, Math.max(0.7, (innerHeight - 48) / 876));
+    window.phoneScale = s;
+    document.getElementById('device').style.transform = 'scale(' + s + ')';
+    const box = document.getElementById('fit').style;
+    box.width = 417 * s + 'px'; box.height = 876 * s + 'px';
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  function show(next) {
+    clearTimeout(timer);
+    state = next;
+    document.querySelectorAll('.screen').forEach(s => { s.hidden = +s.dataset.state !== next; });
+    document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.go === next)));
+    document.getElementById('live').textContent = names[next];
+  }
+  function finish() {
+    if (window.isInspecting()) { timer = setTimeout(finish, 500); return; }
+    show(failedOnce ? 3 : 2);
+    failedOnce = true;
+  }
+  function generate() { show(1); timer = setTimeout(finish, WAIT); }
+
+  document.getElementById('go').addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    failedOnce = +b.dataset.go >= 2;
+    show(+b.dataset.go);
+  });
+  phone.addEventListener('click', e => {
+    if (window.isInspecting()) return;
+    const hit = e.target.closest('[data-act]');
+    if (!hit) return;
+    const button = e.target.closest('button');
+    if (button && button.textContent.trim() === 'Beta') return;
+    if (hit.dataset.act === 'retry' || state === 0) generate();
+    else show(0);
+    phone.focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>
